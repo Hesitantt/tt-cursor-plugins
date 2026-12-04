@@ -28,7 +28,6 @@ Fill each line with the exact command or MCP tool for this repo. Leave none blan
 Name the babysit watcher. GitHub uses `scripts/watch-pr/watch-pr` in the tt-mode skill directory. Any other host names its MCP poll here and must not call `watch-pr`.
 
 **Watcher.**
-**Frontier tool.** `orch frontier set` is GitHub-only. Write `none` or the MCP listing this repo uses.
 
 ## Do not
 

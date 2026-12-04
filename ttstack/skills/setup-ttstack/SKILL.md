@@ -19,17 +19,17 @@ Enumerate the model slugs you can pass to a `Task` subagent in this session; tha
 
 The seed role-to-model mapping is the rule shape shown in step 5 below. Load current choices in this order; stop at the first hit:
 
-1. List User Rules with `cursor_dialog` from the `cursor-app-control` MCP (`item: rule`, `scope: user`, `action: list`). Use the rule titled `ttstack models` (case-insensitive). If none has that title, use a rule whose body is a ttstack role map (`feature:` plus `how-explorer:`).
+1. List User Rules with `cursor_dialog` from the `cursor-app-control` MCP (`item: rule`, `scope: user`, `action: list`). Use the rule titled `ttstack models` (case-insensitive). If none has that title, use a rule whose body is a ttstack role map (`feature:` plus `swarm-workers:`).
 2. Else if `~/.cursor/rules/ttstack-models.mdc` exists, read it. That path is leftover from older setup.
 3. Else start from the seed.
 
 If more than one User Rule matches, keep the titled `ttstack models` rule and ignore the extras. Do not add a second copy.
 
-A line whose role is not in the seed in step 5, such as `how-critics`, is from a retired role. Drop it. A seed role with no line in the loaded rule, such as `comment-sicko` in a rule written before that role existed, takes its seed value. Mark it new in step 3.
+A line whose role is not in the seed in step 5, such as `how-explorer`, `why-synthesizer`, `reflect-judgment`, or `architect-runners`, is from a retired role. Drop it. A seed role with no line in the loaded rule, such as `comment-sicko` in a rule written before that role existed, takes its seed value. Mark it new in step 3.
 
 ### 3. Map and confirm
 
-Show every role with its current model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskQuestion over free text. For panel roles (`arena-runners`, `architect-runners`, `interrogate-reviewers`) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena-cross-judge-pool` is also a list, but Arena selects one value from it whose model family differs from the parent's when possible. `swarm-workers` is the default model for every worker unless a race or comparison assigns another model per arm. `maintain-source-readers` is the model for each `/maintain-verification-skill` source-wave child (seed `inherit-parent`). They are not `swarm-workers`. `judgment-and-prose` is the model for ad-hoc `/tt-mode` delegates that write prose or need judgment. `comment-sicko` is the model for the Comment Sicko reviewer that `/no-comments` spawns.
+Show every role with its current model, marking any real slug not in the detected set as needing a choice. Also list each line step 2 dropped. Ask whether to accept as-is or change specific roles, offering the detected models plus `inherit-parent` and `auto` (both mean: this role runs on the parent chat model, which is how Auto users stay on Auto) as the options. Prefer AskQuestion over free text. For panel roles (`arena-runners`, `interrogate-reviewers`) the value is a list, and one subagent runs per entry, alias entries included, so the list length sets the count. `arena-cross-judge-pool` is also a list, but Arena runs one judge. It tries only values from a family other than the parent's, in list order, so order it by preference. An `inherit-parent` or `auto` value never judges. `swarm-workers` is the default model for every worker unless a race or comparison assigns another model per arm. `maintain-source-readers` is the model for each `/maintain-verification-skill` source-wave child (seed `inherit-parent`). They are not `swarm-workers`. `judgment-and-prose` is the model for ad-hoc `/tt-mode` delegates that write prose or need judgment. `comment-sicko` is the model for the Comment Sicko reviewer that `/no-comments` spawns.
 
 ### 4. Validate
 
@@ -52,17 +52,10 @@ bug-fix: grok-4.7-high
 perf-issue: grok-4.7-high
 hillclimb: grok-4.7-high
 judgment-and-prose: claude-opus-5-5-high
-how-explorer: grok-4.7-high
-how-explainer: claude-opus-5-5-high
-why-investigators: grok-4.7-high
-why-synthesizer: claude-opus-5-5-high
-reflect-tooling: claude-opus-5-5-high
-reflect-judgment: claude-opus-5-5-high
 arena-runners: claude-opus-5-5-high, grok-4.7-high
 arena-cross-judge-pool: claude-opus-5-5-high, grok-4.7-high
 swarm-workers: grok-4.7-high
 maintain-source-readers: inherit-parent
-architect-runners: claude-opus-5-5-high, grok-4.7-high
 interrogate-reviewers: claude-opus-5-5-high, grok-4.7-high
 comment-sicko: grok-4.7-high
 ```
