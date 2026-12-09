@@ -23,10 +23,6 @@ CLI is `gh`. Do not switch to the GitHub MCP when `gh` already covers the job.
 
 JSON by default. `--pretty` for humans. `--status-only` for babysit `check` mode. The bare command polls until a terminal verdict (`drive`). Rearm after every push wave. Trust `READY` / blocker class, not a green check list.
 
-## Frontier
-
-`orch frontier set --repo <dir>` from the tt-mode skill directory (`bun scripts/orch/orch.ts frontier set --repo <dir>`). GitHub-only. Walks GitHub `--base` chains. Recompute after every merge and retarget.
-
 ## Stacks
 
 Retarget with `gh pr edit --base <parent>`. Never enable GitHub auto-merge on a child that targets an unprotected parent branch. That merges the child into the parent at once and collapses the stack.

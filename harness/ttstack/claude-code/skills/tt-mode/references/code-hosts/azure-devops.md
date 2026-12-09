@@ -2,7 +2,7 @@
 
 Use this when `docs/code-host.md` names Azure DevOps.
 
-PRs are Azure DevOps pull requests. There is no `gh` here. Do not run `watch-pr` or `orch frontier set`. Both speak GitHub.
+PRs are Azure DevOps pull requests. There is no `gh` here. Do not run `watch-pr`. It speaks GitHub.
 
 ## Discover the MCP
 

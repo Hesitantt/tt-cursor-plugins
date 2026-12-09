@@ -58,13 +58,13 @@ Claude defaults. Panels mix models so their reviewers do not all share one model
 | Role | Claude default |
 | --- | --- |
 | `feature`, `refactoring`, `bug-fix`, `perf-issue`, `hillclimb` | `opus high` |
-| `judgment-and-prose`, `how-explainer`, `why-synthesizer`, `reflect-tooling`, `reflect-judgment` | `opus high` |
-| `how-explorer`, `why-investigators`, `swarm-workers`, `comment-sicko` | `sonnet high` |
-| `arena-runners`, `architect-runners` | `opus high, sonnet high` |
+| `judgment-and-prose` | `opus high` |
+| `swarm-workers`, `comment-sicko` | `sonnet high` |
+| `arena-runners` | `opus high, sonnet high` |
 | `arena-cross-judge-pool`, `interrogate-reviewers` | `opus high, fable high` |
 | `maintain-source-readers` | `inherit-parent` |
 
-`arena-cross-judge-pool` prefers a different model family from the parent's. In Claude Code every model is Claude, so pick a model different from the parent's model instead.
+Arena takes its judge only from a model family other than the parent's. In Claude Code every model is Claude, so pick a model different from the parent's model instead.
 
 ## Paths
 
